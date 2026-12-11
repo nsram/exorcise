@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exorcise"
+version = "0.1.0"
+description = "Detect careless and insufficient-effort survey responses."
+readme = "README.md"
+requires-python = ">=3.11"
+# Licence: MIT, chosen by N. Sriram on Dec 11, 2026.
+license = "MIT"
+license-files = ["LICENSE"]
+# Author and e-mail given by Sriram (Dec 11, 2026), matching his package lex1dx.
+authors = [{ name = "N. Sriram", email = "comunaware@gmail.com" }]
+keywords = ["careless responding", "insufficient effort responding", "survey data quality", "long-string", "Mahalanobis", "psychometrics", "PISA", "item analysis", "ier"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["numpy>=1.22", "pandas>=1.5"]
+
+[project.urls]
+Homepage = "https://github.com/nsram/exorcise"
+Source = "https://github.com/nsram/exorcise"
+Issues = "https://github.com/nsram/exorcise/issues"
+Documentation = "https://github.com/nsram/exorcise/blob/main/README.md"
+Changelog = "https://github.com/nsram/exorcise/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+parquet = ["pyarrow"]
+
+[project.scripts]
+exorcise = "exorcise.core:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+exorcise = ["data/*.csv.gz", "data/*.md", "data/nfa/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
