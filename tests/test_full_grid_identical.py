@@ -1,4 +1,5 @@
-"""Tests for the optional flag_full_grid_identical (added by CutScale at Sriram's request)."""
+"""Tests for the optional flag_full_grid_identical."""
+
 import json
 import subprocess
 import sys
@@ -44,7 +45,9 @@ def test_default_is_off_and_ier_misses_identical_rows():
 def test_option_flags_identical_rows_in_ier_mode():
     d = planted()
     base = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"])
-    res = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_full_grid_identical=True)
+    res = ex.screen(
+        d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_full_grid_identical=True
+    )
     m = identical(d)
     assert res.loc[m, "longstring_flag"].all() and res.loc[m, "irv_flag"].all()
     for c in ("longstring_flag", "irv_flag"):
@@ -56,17 +59,25 @@ def test_option_flags_identical_rows_in_ier_mode():
 def test_partial_rows_with_missing_are_not_full_grid_identical():
     d = planted()
     d.loc[0, ITEMS] = [3, 3, np.nan, 3, 3, 3]
-    res = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_full_grid_identical=True)
+    res = ex.screen(
+        d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_full_grid_identical=True
+    )
     base = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"])
     assert res.loc[0, "longstring_flag"] == base.loc[0, "longstring_flag"]
     assert res.loc[0, "irv_flag"] == base.loc[0, "irv_flag"]
 
 
-def test_option_changes_nothing_in_cutscale_mode():
+def test_option_changes_nothing_in_fixed_mode():
     d = planted()
-    a = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_mode="cutscale")
-    b = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_mode="cutscale",
-                  flag_full_grid_identical=True)
+    a = ex.screen(d, ITEMS, scale=(1, 4), methods=["longstring", "irv"], flag_mode="fixed")
+    b = ex.screen(
+        d,
+        ITEMS,
+        scale=(1, 4),
+        methods=["longstring", "irv"],
+        flag_mode="fixed",
+        flag_full_grid_identical=True,
+    )
     pd.testing.assert_frame_equal(a, b)
     assert a.loc[identical(d), "longstring_flag"].all()
 
@@ -82,7 +93,9 @@ def test_option_on_pisa_demo_and_screen_pisa():
     for c in ("longstring_flag", "irv_flag"):
         assert res.loc[full, c].all()
         assert np.array_equal(res.loc[~full, c], base.loc[~full, c])
-    for c in [c for c in base.columns if c.endswith("_flag") and c not in ("longstring_flag", "irv_flag")]:
+    for c in [
+        c for c in base.columns if c.endswith("_flag") and c not in ("longstring_flag", "irv_flag")
+    ]:
         assert np.array_equal(res[c], base[c])
 
 
@@ -94,11 +107,30 @@ def test_cli_option(tmp_path):
     d = planted()
     p = tmp_path / "a.csv"
     d.to_csv(p, index=False)
-    args = [sys.executable, "-m", "exorcise", "screen", "--data", str(p), "--items", ",".join(ITEMS),
-            "--methods", "longstring,irv"]
-    off = pd.DataFrame(json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)["rows"])
-    on = pd.DataFrame(json.loads(subprocess.run(args + ["--flag-full-grid-identical"], capture_output=True,
-                                                text=True, check=True).stdout)["rows"])
+    args = [
+        sys.executable,
+        "-m",
+        "exorcise",
+        "screen",
+        "--data",
+        str(p),
+        "--items",
+        ",".join(ITEMS),
+        "--methods",
+        "longstring,irv",
+    ]
+    off = pd.DataFrame(
+        json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)["rows"]
+    )
+    on = pd.DataFrame(
+        json.loads(
+            subprocess.run(
+                args + ["--flag-full-grid-identical"], capture_output=True, text=True, check=True
+            ).stdout
+        )["rows"]
+    )
     m = identical(d)
     assert not off.loc[m, "longstring_flag"].astype(bool).any()
-    assert on.loc[m, "longstring_flag"].astype(bool).all() and on.loc[m, "irv_flag"].astype(bool).all()
+    assert (
+        on.loc[m, "longstring_flag"].astype(bool).all() and on.loc[m, "irv_flag"].astype(bool).all()
+    )

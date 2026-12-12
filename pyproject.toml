@@ -1,17 +1,15 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "exorcise"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Detect careless and insufficient-effort survey responses."
 readme = "README.md"
 requires-python = ">=3.11"
-# Licence: MIT, chosen by N. Sriram on Dec 11, 2026.
 license = "MIT"
 license-files = ["LICENSE"]
-# Author and e-mail given by Sriram (Dec 11, 2026), matching his package lex1dx.
 authors = [{ name = "N. Sriram", email = "comunaware@gmail.com" }]
 keywords = ["careless responding", "insufficient effort responding", "survey data quality", "long-string", "Mahalanobis", "psychometrics", "PISA", "item analysis", "ier"]
 classifiers = [
@@ -32,7 +30,7 @@ test = ["pytest>=7"]
 parquet = ["pyarrow"]
 
 [project.scripts]
-exorcise = "exorcise.core:main"
+exorcise = "exorcise.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -42,3 +40,13 @@ exorcise = ["data/*.csv.gz", "data/*.md", "data/nfa/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.dynamic]
+version = {attr = "exorcise._version.__version__"}
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

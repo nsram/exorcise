@@ -8,8 +8,8 @@
   shared by N. Sriram.
 - The scale is cited in the data file (NFA.RAW) to Byrne and Kelley (1981), An Introduction to
   Personality, pp. 335-337.
-- Bundled with N. Sriram's approval (Dec 11, 2026). Files: NFA.RAW, NFA.DTA, NFA.DAT, NFA.KEY,
-  NFA1.SET, NFA2.SET, NFASWE.DAT, NFASWE.ST, NFAIWE.DAT, NFAIWE.IT, byte-identical to his originals.
+- Files: NFA.RAW, NFA.DTA, NFA.DAT, NFA.KEY, NFA1.SET, NFA2.SET, NFASWE.DAT, NFASWE.ST,
+  NFAIWE.DAT, NFAIWE.IT, byte-identical to the original ITEMANAL example files.
 - Read with datasets.load_nfa() (bundled copy) or datasets.load_nfa(folder) (local copy).
 
 ## PISA demo subsets (data/pisa2015_demo.csv.gz, data/pisa2018_demo.csv.gz)
@@ -19,8 +19,8 @@
   items (ST034Q01TA-Q06TA, named outsider, friends, belong, awkward, liked, lonely; 1 = strongly
   agree .. 4 = strongly disagree; PISA missing codes set to empty), and for 2018 EFFORT1 and
   EFFORT2 (1-10; other codes empty). No student or school identifiers, weights or scores.
-- Source: the OECD PISA public-use student files (2015 CY6_MS_CMB_STU_QQQ, 2018 CY07_MSU_STU_QQQ),
-  via the techsoc v9 extracts.
+- Source: PISA 2015 and 2018 student questionnaire data, OECD (public-use student files
+  CY6_MS_CMB_STU_QQQ for 2015 and CY07_MSU_STU_QQQ for 2018).
 - Citations (required by the OECD terms):
   - OECD (2016), PISA 2015 Database, https://www.oecd.org/en/data/datasets/pisa-2015-database.html (accessed on 11 December 2026).
   - OECD (2019), PISA 2018 Database, https://www.oecd.org/en/data/datasets/pisa-2018-database.html (accessed on 11 December 2026).
@@ -35,6 +35,6 @@
   OECD citations above and pass on the same requirement.
 - The subsets are for demonstrating the code only. They are not weighted and must not be used
   for population estimates.
-- PISA 2012 is not bundled: the copy on the build machine is an R conversion distributed under
-  GPL-2 (PISA2012lite), so the chain of terms is less clear. Use datasets.build_pisa_demo() on a
+- PISA 2012 is not bundled: the R conversion commonly used for it (PISA2012lite) is distributed
+  under GPL-2, so the chain of terms is less clear. Use datasets.build_pisa_demo() on a
   file you obtained from the OECD.
