@@ -12,7 +12,7 @@ from exorcise.itemanal import io, totals
 
 
 def test_version_and_default_mode():
-    assert ex.__version__ == "0.2.0"
+    assert ex.__version__ == "0.2.1"
     assert ex.DEFAULT_FLAG_MODE == "ier"
 
 

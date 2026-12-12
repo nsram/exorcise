@@ -26,7 +26,7 @@ These pairs are aliases for the same functions. For example, `ex.alpha is ex.cro
 - Use `assess` to start with descriptive scores. Set a mode to request nullable flags. Use `Grid` to reuse named reversals, bounds and agreement direction.
 - Keep `items_report` to reproduce prorated totals and historical alpha. Use `analyze_items` for a complete-case table with item–rest correlations. The two estimates can differ when data are missing.
 - `items_report` and the `items-report` command no longer include the experimental information beta unless you ask for it (`include_beta=True`, `--beta`). `information_beta` itself still returns the rounded matrix by default; `return_information=False` skips it. `analyze_items` omits beta unless requested.
-- The original ITEMANAL names (FASCII, REKEY, ALPHA, BETA, STOTAL, ITOTAL, SWEED, IWEED) map to the descriptive names in [the table](methods.md#historical-item-analysis).
+- The original ITEMANAL names (FASCII, REKEY, ALPHA, BETA, STOTAL, ITOTAL, SWEED, IWEED) map to the descriptive names in [HISTORY.md](../HISTORY.md).
 - `methods(kind="screen")` restricts discovery to selectors. The historical functions now have kind `"itemanal"`. Use the `function` field to get the descriptive Python name.
 
 ## Check inputs before rerunning old analyses

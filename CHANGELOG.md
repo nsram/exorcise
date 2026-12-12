@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-11
+
+### Changed
+
+- Moved the package history and the original ITEMANAL program names into HISTORY.md; README links to it. No code changes.
+
 ## [0.2.0] - 2026-12-11
 
 ### Breaking changes

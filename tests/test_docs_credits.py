@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ["README.md", "docs/api.md", "docs/methods.md", "docs/migration.md"]
+DOCS = ["README.md", "HISTORY.md", "docs/api.md", "docs/methods.md", "docs/migration.md"]
 OLD_PRESET = "cuts" + "cale"
 ORIGINAL_NAMES = ["FASCII", "REKEY", "ALPHA", "BETA", "STOTAL", "ITOTAL", "SWEED", "IWEED"]
 
@@ -28,24 +28,37 @@ def test_ier_credit(path):
     assert "formulas, defaults and missing-data handling" in t
 
 
-@pytest.mark.parametrize("path", ["README.md", "docs/methods.md"])
-def test_original_names_and_sources(path):
-    t = text(path)
+def test_original_names_and_sources_in_history():
+    t = text("HISTORY.md")
     for name in ORIGINAL_NAMES:
-        assert re.search(rf"\b{name}\b", t), (path, name)
+        assert re.search(rf"\b{name}\b", t), name
     for source in ("SWEED.PAS", "IWEED.PAS", "BETA.PAS", "ALPHA.PAS", "REKEY.PAS", "ITOTAL.PAS"):
-        assert source in t, (path, source)
+        assert source in t, source
+    for digest in ("5715f0de", "d94fa278", "15f48b8f", "b70d08fb", "3170279f", "2c14b33a"):
+        assert digest in t, digest
     assert "N. Sriram" in t
     assert "National University of Singapore" in t
     assert "Department of Social Work and Psychology" in t
 
 
-def test_readme_caveats():
+def test_readme_links_to_history_and_leaves_provenance_there():
+    t = text("README.md")
+    assert "[HISTORY.md](HISTORY.md)" in t
+    assert "National University of Singapore" not in t
+    assert ".PAS" not in t
+    for name in ORIGINAL_NAMES:
+        assert not re.search(rf"\b{name}\b", t), name
+    assert "HISTORY.md" in text("docs/methods.md")
+
+
+def test_readme_caveats_and_data_credits():
     t = text("README.md")
     assert "no combined score" in t.lower()
     assert "Distressed or lonely respondents may genuinely answer" in t
     assert "ACER Snapshots issue 20" in t
     assert "OECD (2019)" in t and "OECD (2022)" in t
+    assert "Dr Perry Morrison" in t and "Chan Yi Ling" in t
+    assert "OECD" in t
 
 
 def test_beta_docs_state_the_shuffle_result():

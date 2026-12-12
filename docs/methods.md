@@ -47,19 +47,7 @@ Only respondent profiles and Mahalanobis distances are estimated by `group`. Per
 
 ## Historical item analysis
 
-The original procedures were written by N. Sriram (Department of Social Work and Psychology, National University of Singapore, c. 1991–1997) as the ITEMANAL utilities, in Turbo Pascal. The [worked example](api.md#reproduce-the-historical-example) demonstrates the required input at each step. The user manual is ITEMANAL.DOC. Where the code and the manual differ, the port follows the code.
-
-| Original name | Python function | Alias | Pascal source (SHA-256 prefix) |
-|---|---|---|---|
-| FASCII | `format_ascii` | `fascii` | FASCII program, header "Program sa" (5715f0de) |
-| REKEY | `reverse_score` | `rekey` | REKEY.PAS (d94fa278) |
-| ALPHA | `cronbach_alpha` | `alpha` | ALPHA.PAS (15f48b8f; older version 252545d5) |
-| BETA (experimental) | `information_beta` | `beta` | BETA.PAS (b70d08fb) |
-| STOTAL | `respondent_totals` | `stotal` | STOTAL.PAS (3170279f) |
-| ITOTAL | `item_totals` | `itotal` | ITOTAL.PAS (2c14b33a) |
-| SWEED | `respondent_profiles` | `sweed` | SWEED.PAS (152f381c) |
-| SWEED, output step | `mask_respondents` | `sweed_output` | SWEED.PAS (152f381c) |
-| IWEED | `item_profiles` | `iweed` | IWEED.PAS (e61e9a80; older version 4ee0a7ec) |
+The original procedures are N. Sriram's ITEMANAL utilities. The [worked example](api.md#reproduce-the-historical-example) demonstrates the required input at each step. The original program names, their Pascal sources and the origin of the package are in [HISTORY.md](../HISTORY.md).
 
 The registry lists the same mapping: `ex.methods(kind="itemanal")` gives each entry's `original` name and `source`.
 
